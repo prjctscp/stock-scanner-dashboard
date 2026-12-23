@@ -1,5 +1,5 @@
 {
-  "scan_time": "23 Dec 2026  17:20 IST",
+  "scan_time": "23 Dec 2026  18:12 IST",
   "regime": {
     "nifty_above_ema": true,
     "nifty_close": 25526.0,
@@ -16,12 +16,12 @@
     "nifty_s2": 25241.2
   },
   "fii": {
-    "fii_net_today": -2534.0,
-    "fii_5day_total": -2534.0,
-    "fii_sell_streak": 1,
+    "fii_net_today": 14.0,
+    "fii_5day_total": 14.0,
+    "fii_sell_streak": 0,
     "caution": false,
-    "dii_net_today": 3331.0,
-    "dii_5day_total": 3331.0
+    "dii_net_today": 160.0,
+    "dii_5day_total": 160.0
   },
   "raging_summary": {
     "hits_today": 17,
