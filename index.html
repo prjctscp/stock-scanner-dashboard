@@ -200,6 +200,7 @@ const TOOL_KEY_MAP={
   "⚡ EMA Crossover (Tool F)":"fc",
   "🆕 IPO Breakout (Tool H)":"ih",
   "🌀 VCP Breakout (Tool I)":"vi",
+  "🔥 Raging Volume Ready":"rv",
 };
 
 async function load(){
@@ -395,9 +396,37 @@ function cRV(a){
   const pcs=pc==null?'—':(pc>=0?'+':'')+F(pc)+'%';
   const pcc=pc==null?'dy':(pc>=0?'dg':'dr');
   const vol=a.volume==null?'—':Number(a.volume).toLocaleString('en-IN',{maximumFractionDigits:0});
+  const hitBadge=a.hit_today
+    ?'<span class="dbadge dg" title="Passed the volume scan today">HIT TODAY</span>'
+    :`<span class="dbadge dy" title="Last passed the volume scan on ${a.last_hit||'—'}">last hit ${a.last_hit||'—'}</span>`;
+  const age=a.days_on_list==null?'':(a.days_on_list===0?'added today':`on list ${a.days_on_list}d`);
+  const ret=a.ret_3m==null?'—':'+'+F(a.ret_3m)+'%';
+  let setup;
+  if(a.ready){
+    const risk=a.risk_pct==null?'':` · risk ${F(a.risk_pct)}%`;
+    setup=`<div style="margin-top:6px;padding:5px 8px;background:#052e16;border:1px solid #16a34a;border-radius:4px;font-size:0.7rem;color:#4ade80;font-weight:700">✅ READY — tight contraction near a rising 20 EMA
+<div style="font-size:0.64rem;color:#86efac;font-weight:500;margin-top:2px">Trigger ₹${F(a.trigger)} (last high) · Stop ref ₹${F(a.stop_ref)}${risk}</div></div>`;
+  }else{
+    const parts=[];
+    if(a.range_ratio!=null)parts.push(`range ${a.range_ratio}× (needs &lt; 0.50)`);
+    if(a.vol_ratio!=null)parts.push(`volume ${a.vol_ratio}× (needs &lt; 1.00)`);
+    if(a.ema_dist_pct!=null)parts.push(`${a.ema_dist_pct>=0?'+':''}${F(a.ema_dist_pct)}% vs 20 EMA${a.ema_rising===false?' (EMA falling)':''}`);
+    setup=`<div style="margin-top:6px;font-size:0.64rem;color:#64748b">Not ready yet — ${parts.join(' · ')||'no contraction data'}</div>`;
+  }
   return head(a,'c-rv','🔥 Raging Volume','rv')+
-`<div class="lrow"><span class="llbl">Day change</span><span class="dbadge ${pcc}">${pcs}</span></div>
-<div class="irow"><span>Volume</span><span style="color:#fb923c;font-weight:700">${vol}</span></div></div>`;}
+`<div class="lrow"><span class="llbl">${hitBadge}</span><span class="dbadge ${pcc}" title="Today's change">${pcs}</span></div>
+<div class="irow"><span>3-month return</span><span style="color:#4ade80;font-weight:700">${ret}</span></div>
+<div class="irow"><span>Volume</span><span style="color:#fb923c;font-weight:700">${vol}</span></div>
+<div class="irow"><span>${age}</span><span>${a.hits||1} scan hit${(a.hits||1)>1?'s':''}</span></div>
+${setup}</div>`;}
+
+function rvNote(d){
+  const sm=d.raging_summary,rg=d.regime||{};
+  let h='';
+  if(sm)h+=`<div style="font-size:0.7rem;color:#64748b;margin:-2px 0 8px">Volume scan: ${sm.hits_today} hit today · ${sm.added_today} added (3-month return ≥ 30%) · watchlist ${sm.watchlist} (stocks stay 20 trading days after their last hit) · <span style="color:${sm.ready?'#4ade80':'#64748b'};font-weight:700">${sm.ready} ready</span></div>`;
+  if(rg.nifty_above_sma20===false)h+=`<div style="font-size:0.7rem;color:#fca5a5;background:#1a0a0a;border:1px solid #7f1d1d;border-radius:4px;padding:4px 8px;margin:0 0 8px">⚠️ Nifty is below its 20-day average (${Number(rg.nifty_sma20).toLocaleString('en-IN',{maximumFractionDigits:0})}) — the method this follows cuts position size in weak markets.</div>`;
+  return h;
+}
 
 const SECS=[
   {k:'tp',key:'top_picks',e:'🏆',t:'Top Picks (2+ tools)',fn:cTP},
@@ -411,7 +440,7 @@ const SECS=[
   {k:'em',key:'ema_pullback',e:'🟢',t:'EMA20 Pullback (Tool C)',fn:cEM},
   {k:'fc',key:'ema_crossover',e:'⚡',t:'EMA Crossover 21>63 (Tool F)',fn:cFC},
   {k:'rt',key:'retest',e:'🔴',t:'Breakout Retest (Tool A)',fn:cRT},
-  {k:'rv',key:'raging_volume',e:'🔥',t:'Raging Volume',fn:cRV,sort:'volume'},
+  {k:'rv',key:'raging_volume',e:'🔥',t:'Raging Volume Watchlist',fn:cRV,sort:'sort_key',note:rvNote,empty:'No stocks on the Raging Volume watchlist'},
 ];
 
 function navigateTo(secKey,symbol){
@@ -471,13 +500,13 @@ function render(d){
   Object.entries(cts).forEach(([k,v])=>{const el=document.getElementById('fc-'+k);if(el)el.textContent=v||'';});
 
   const vis=SECS.filter(s=>activeKey==='all'||s.k===activeKey);
-  const html=vis.map(({k,key,e,t,fn,sort})=>{
+  const html=vis.map(({k,key,e,t,fn,sort,note,empty})=>{
     const rawItems=al[key]||[];
     const items=activeCaps.size===0?rawItems:rawItems.filter(a=>activeCaps.has(a.cap_cat));
     const sk=sort||'potential_pct';
     const si=[...items].sort((a,b)=>(b[sk]||0)-(a[sk]||0));
-    const cards=si.length?`<div class="grid">${si.map(fn).join('')}</div>`:`<div class="empty">No stocks today</div>`;
-    return`<div class="sec"><div class="sh"><span>${e}</span><h2>${t}</h2><span class="n">${items.length}</span></div>${cards}</div>`;
+    const cards=si.length?`<div class="grid">${si.map(fn).join('')}</div>`:`<div class="empty">${empty||'No stocks today'}</div>`;
+    return`<div class="sec"><div class="sh"><span>${e}</span><h2>${t}</h2><span class="n">${items.length}</span></div>${note?note(d):''}${cards}</div>`;
   }).join('');
 
   document.getElementById('main').innerHTML=html||'<div class="no-res">No stocks match this filter.</div>';
