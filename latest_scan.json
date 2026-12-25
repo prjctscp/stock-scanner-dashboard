@@ -1,10 +1,10 @@
 {
-  "scan_time": "24 Dec 2026  18:11 IST",
+  "scan_time": "25 Dec 2026  18:11 IST",
   "regime": {
     "nifty_above_ema": true,
     "nifty_close": 25280.4,
     "nifty_ema20w": 24620.3,
-    "vix": 12.65,
+    "vix": 12.66,
     "vix_ok": true,
     "healthy": true,
     "nifty_sma20": 25742.6,
@@ -24,7 +24,7 @@
     "dii_5day_total": 2211.0
   },
   "raging_summary": {
-    "hits_today": 19,
+    "hits_today": 20,
     "added_today": 0,
     "watchlist": 2,
     "ready": 0
@@ -40,16 +40,16 @@
     "sector_approaching": [],
     "ema_pullback": [
       {
-        "symbol": "SAHANA",
-        "name": "Sahana Systems",
-        "price": 1052.35,
-        "ema20": 1013.12,
-        "ema50": 988.98,
-        "pct_above_ema": 3.87,
-        "vol_ratio": 3.42,
+        "symbol": "PRIZOR",
+        "name": "Prizor Viztech",
+        "price": 1539.55,
+        "ema20": 1476.55,
+        "ema50": 1402.74,
+        "pct_above_ema": 4.27,
+        "vol_ratio": 2.03,
         "cap_cat": "Small Cap",
         "valuation": "Undervalued",
-        "fii_change": 0.0,
+        "fii_change": 1.33,
         "order_win": null,
         "results_date": null,
         "results_confidence": null,
@@ -138,7 +138,7 @@
         "order_win": null,
         "results_date": "02 Dec 2026",
         "results_confidence": "announced",
-        "days_to_results": -22,
+        "days_to_results": -23,
         "results_lag_source": null
       },
       {
@@ -155,7 +155,7 @@
         "order_win": null,
         "results_date": "24 Dec 2026",
         "results_confidence": "announced",
-        "days_to_results": 0,
+        "days_to_results": -1,
         "results_lag_source": null
       },
       {
@@ -189,7 +189,7 @@
         "order_win": null,
         "results_date": "11 Dec 2026",
         "results_confidence": "announced",
-        "days_to_results": -13,
+        "days_to_results": -14,
         "results_lag_source": null
       },
       {
@@ -262,7 +262,7 @@
         "order_win": null,
         "results_date": "27 Nov 2026",
         "results_confidence": "announced",
-        "days_to_results": -27,
+        "days_to_results": -28,
         "results_lag_source": null
       },
       {
@@ -277,24 +277,6 @@
         "cap_cat": "Small Cap",
         "valuation": "Fair",
         "fii_change": -0.02,
-        "order_win": null,
-        "results_date": null,
-        "results_confidence": null,
-        "days_to_results": null,
-        "results_lag_source": null
-      },
-      {
-        "symbol": "OBCL",
-        "name": "OBCL",
-        "price": 58.32,
-        "resistance": 59.63,
-        "pct_away": 2.2,
-        "vol_ratio": 3.62,
-        "formed_date": "21 Dec 2025",
-        "touch_count": 5,
-        "cap_cat": "Small Cap",
-        "valuation": "",
-        "fii_change": 0.0,
         "order_win": null,
         "results_date": null,
         "results_confidence": null,
@@ -354,7 +336,7 @@
         "order_win": null,
         "results_date": "21 Dec 2026",
         "results_confidence": "announced",
-        "days_to_results": -3,
+        "days_to_results": -4,
         "results_lag_source": null
       },
       {
@@ -417,7 +399,7 @@
         "order_win": null,
         "results_date": "21 Dec 2026",
         "results_confidence": "announced",
-        "days_to_results": -3,
+        "days_to_results": -4,
         "results_lag_source": null,
         "potential_pct": 5.1
       },
@@ -581,7 +563,7 @@
           "strong_close": 1.0,
           "relative_strength": 0.0
         },
-        "rs_percentile": 68.2,
+        "rs_percentile": 68.1,
         "cap_cat": "Small Cap",
         "valuation": "Undervalued",
         "fii_change": 0.03,
@@ -591,6 +573,41 @@
         "days_to_results": null,
         "results_lag_source": null,
         "potential_pct": 10.0
+      },
+      {
+        "symbol": "QUINTEGRA",
+        "name": "QUINTEGRA",
+        "price": 6.43,
+        "ref_high": 1.2,
+        "handle_low": 1.12,
+        "stop_loss": 6.11,
+        "target": 7.07,
+        "target_pct": 9.95,
+        "vol_ratio": 2.44,
+        "n_legs": 2,
+        "leg_range_pct": 6.67,
+        "vcp_score": 8.5,
+        "vcp_max_score": 9.5,
+        "vcp_score_breakdown": {
+          "above_sma150": 1.0,
+          "sma200_rising": 1.0,
+          "above_52w_low_30pct": 1.0,
+          "contraction_ratio": 1.5,
+          "volume_across_legs": 1.0,
+          "no_chase": 0.0,
+          "strong_close": 1.0,
+          "relative_strength": 2.0
+        },
+        "rs_percentile": 100.0,
+        "cap_cat": "Small Cap",
+        "valuation": "",
+        "fii_change": null,
+        "order_win": null,
+        "results_date": null,
+        "results_confidence": null,
+        "days_to_results": null,
+        "results_lag_source": null,
+        "potential_pct": 9.95
       },
       {
         "symbol": "LTTS",
@@ -616,7 +633,7 @@
           "strong_close": 1.0,
           "relative_strength": 2.0
         },
-        "rs_percentile": 82.7,
+        "rs_percentile": 82.4,
         "cap_cat": "Large Cap",
         "valuation": "Fair",
         "fii_change": 0.3,
@@ -645,7 +662,7 @@
         "order_win": null,
         "results_date": "21 Dec 2026",
         "results_confidence": "announced",
-        "days_to_results": -3,
+        "days_to_results": -4,
         "results_lag_source": null,
         "potential_pct": 13.48
       },
@@ -717,7 +734,7 @@
         "stop_loss": 1486.0,
         "target": 2017.8,
         "target_pct": 15.18,
-        "vol_ratio": 3.7,
+        "vol_ratio": 3.71,
         "listing_date": "01 Sep 2026",
         "cap_cat": "Mid Cap",
         "valuation": "Fair",
@@ -810,7 +827,7 @@
         "order_win": null,
         "results_date": "15 Nov 2026",
         "results_confidence": "announced",
-        "days_to_results": -39,
+        "days_to_results": -40,
         "results_lag_source": null,
         "potential_pct": 8.67
       },
@@ -863,20 +880,20 @@
         "name": "Shalimar Paints Limited",
         "price": 105.03,
         "pct_chg": -18.96,
-        "volume": 41101126.0,
+        "volume": 41629675.0,
         "cap_cat": "Mid Cap",
         "valuation": "",
         "fii_change": 8.72,
         "order_win": null,
         "results_date": "17 Dec 2026",
         "results_confidence": "announced",
-        "days_to_results": -7,
+        "days_to_results": -8,
         "results_lag_source": null,
         "first_hit": "2026-12-23",
         "last_hit": "2026-12-23",
         "hits": 1,
         "hit_today": false,
-        "days_on_list": 1,
+        "days_on_list": 2,
         "ret_3m": 62.0,
         "ready": false,
         "range_ratio": 3.11,
@@ -886,14 +903,14 @@
         "trigger": 132.49,
         "stop_ref": 104.02,
         "risk_pct": 21.49,
-        "sort_key": 19
+        "sort_key": 18
       },
       {
         "symbol": "ZIMLAB",
         "name": "Zim Laboratories Ltd",
         "price": 172.79,
         "pct_chg": -0.06,
-        "volume": 838992.0,
+        "volume": 839182.0,
         "cap_cat": "Small Cap",
         "valuation": "Fair",
         "fii_change": 0.14,
@@ -906,7 +923,7 @@
         "last_hit": "2026-12-23",
         "hits": 1,
         "hit_today": false,
-        "days_on_list": 1,
+        "days_on_list": 2,
         "ret_3m": 31.8,
         "ready": false,
         "range_ratio": 1.56,
@@ -916,10 +933,31 @@
         "trigger": 179.87,
         "stop_ref": 147.81,
         "risk_pct": 17.82,
-        "sort_key": 19
+        "sort_key": 18
       }
     ],
     "darvas_approaching": [
+      {
+        "symbol": "SHEETAL",
+        "name": "Sheetal Univer.",
+        "price": 408.45,
+        "box_top": 410.0,
+        "box_bottom": 400.0,
+        "box_range_pct": 2.5,
+        "box_top_date": "14 Dec 2026",
+        "pct_from_top": 0.38,
+        "target": 420.0,
+        "target_pct": 2.44,
+        "stop_loss": 400.0,
+        "cap_cat": "Small Cap",
+        "valuation": "Undervalued",
+        "fii_change": -0.12,
+        "order_win": null,
+        "results_date": "09 Nov 2026",
+        "results_confidence": "estimated",
+        "days_to_results": -46,
+        "results_lag_source": "generic"
+      },
       {
         "symbol": "DIVISLAB",
         "name": "Divi's Lab.",
@@ -978,9 +1016,9 @@
         "valuation": "Undervalued",
         "fii_change": 0.25,
         "order_win": null,
-        "results_date": "14 Nov 2026",
-        "results_confidence": "announced",
-        "days_to_results": -40,
+        "results_date": null,
+        "results_confidence": null,
+        "days_to_results": null,
         "results_lag_source": null
       },
       {
@@ -1003,36 +1041,15 @@
         "results_confidence": null,
         "days_to_results": null,
         "results_lag_source": null
-      },
-      {
-        "symbol": "SONACOMS",
-        "name": "Sona BLW Precis.",
-        "price": 973.95,
-        "box_top": 988.85,
-        "box_bottom": 964.95,
-        "box_range_pct": 2.48,
-        "box_top_date": "08 Dec 2026",
-        "pct_from_top": 1.51,
-        "target": 1012.75,
-        "target_pct": 2.42,
-        "stop_loss": 964.95,
-        "cap_cat": "Large Cap",
-        "valuation": "Expensive",
-        "fii_change": 0.25,
-        "order_win": null,
-        "results_date": null,
-        "results_confidence": null,
-        "days_to_results": null,
-        "results_lag_source": null
       }
     ]
   },
   "summary": {
-    "total_scanned": 1271,
+    "total_scanned": 1273,
     "sector_fresh": 0,
     "sector_approaching": 0,
     "ema_pullback": 10,
-    "approaching": 7,
+    "approaching": 6,
     "retest": 2
   }
 }
